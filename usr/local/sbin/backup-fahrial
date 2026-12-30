@@ -1,0 +1,15 @@
+
+set -euo pipefail
+umask 077
+cd /var/backups/capstone
+exec 9>.lock
+flock -n 9
+file="db_fahrial_$(date -u +%Y%m%dT%H%M%SZ).sql.gz"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+mariadb-dump --single-transaction --quick --routines --events --triggers db_fahrial | gzip >"$tmp"
+gzip -t "$tmp"
+mv "$tmp" "$file"
+sha256sum "$file" >"$file.sha256"
+find . -type f -name 'db_fahrial_*.sql.gz*' -mtime +13 -delete
+echo "OK $file"

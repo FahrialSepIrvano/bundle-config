@@ -1,0 +1,8 @@
+
+auth_mechanisms = plain login
+mail_driver = mbox
+mail_path = %{home}/mail
+protocols {
+  imap = yes
+  pop3 = yes
+}

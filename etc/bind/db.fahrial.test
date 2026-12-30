@@ -1,0 +1,15 @@
+
+$TTL 604800
+@   IN  SOA ns1.fahrial.test. admin.fahrial.test. (
+        2026122403
+        604800
+        86400
+        2419200
+        604800 )
+@       IN  NS  ns1.fahrial.test.
+@       IN  A   192.168.49.18
+ns1     IN  A   192.168.49.18
+www     IN  A   192.168.49.18
+admin   IN  A   192.168.49.18
+mail    IN  A   192.168.49.18
+@       IN  MX  10 mail.fahrial.test.

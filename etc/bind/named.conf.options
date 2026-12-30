@@ -1,0 +1,15 @@
+
+options {
+    directory "/var/cache/bind";
+    listen-on port 53 {
+        127.0.0.1;
+        192.168.49.18;
+    };
+    listen-on-v6 { none; };
+    allow-query {
+        localhost;
+        192.168.49.0/24;
+    };
+    recursion no;
+    dnssec-validation auto;
+};

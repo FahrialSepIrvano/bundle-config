@@ -1,0 +1,5 @@
+
+zone "fahrial.test" {
+    type master;
+    file "/etc/bind/db.fahrial.test";
+};

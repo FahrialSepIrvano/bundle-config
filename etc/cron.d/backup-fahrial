@@ -1,0 +1,2 @@
+
+0 19 * * * root /usr/local/sbin/backup-fahrial >>/var/log/backup-fahrial.log 2>&1

@@ -1,0 +1,8 @@
+
+inet_interfaces = all
+inet_protocols = all
+mydestination = $myhostname, $mydomain, localhost.$mydomain, localhost
+mydomain = fahrial.test
+myhostname = mail.fahrial.test
+myorigin = $mydomain
+smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_unauth_destination
